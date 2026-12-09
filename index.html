@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفيق المذاكرة | جدول ذكي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f4f7fc;--card:#fff;--ink:#202b45;--muted:#77839b;--line:#e8edf5;--primary:#5268c9;--primary2:#7d8de0;--soft:#eef1ff;--mint:#e8f7f2;--green:#2b9877;--rose:#fff0f1;--shadow:0 12px 35px rgba(48,65,120,.08)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f5f7ff,#f4faf9);font-family:'Cairo',sans-serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 55px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#5369cb,#8c9be9);display:grid;place-items:center;color:white;font-size:26px;box-shadow:0 8px 20px #6377cf44}
+h1{font-size:25px;margin:0;font-weight:800}.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.today{background:#fff;padding:10px 16px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(110deg,#4f64c1,#7789df);color:white;border-radius:25px;padding:25px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 15px 35px #5268c933;margin-bottom:20px}
+.hero h2{margin:0 0 5px;font-size:22px}.hero p{margin:0;color:#e8ebff;font-size:14px}.hero-mark{font-size:46px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.stat{padding:16px 18px;display:flex;align-items:center;gap:13px}.stat-icon{width:43px;height:43px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:21px}.stat strong{display:block;font-size:22px}.stat small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.05fr 1.6fr;gap:18px;align-items:start}.panel{padding:20px;margin-bottom:18px}.panel h3{margin:0 0 16px;font-size:17px;display:flex;align-items:center;gap:8px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px;font-weight:700}
+input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfcff;color:var(--ink);font:inherit;font-size:13px;outline:none}
+input:focus,select:focus{border-color:#8291df;box-shadow:0 0 0 3px #8291df20}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.wide{grid-column:1/-1}
+button{font-family:inherit;border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-1px);filter:brightness(1.03)}.primary{background:var(--primary);color:white;width:100%}.secondary{background:var(--soft);color:var(--primary)}.danger{background:var(--rose);color:#c05d6b;padding:7px 10px;font-size:12px}
+.actions{display:flex;gap:9px;margin-top:4px}.actions button{flex:1}
+.timer{text-align:center;background:linear-gradient(145deg,#f2f4ff,#f3fbf8);border-radius:17px;padding:17px}
+.clock{font-size:43px;font-weight:800;letter-spacing:2px;color:#5268c9;direction:ltr}.timer p{margin:0 0 10px;color:var(--muted);font-size:12px}.timer-buttons{display:flex;justify-content:center;gap:8px;margin-top:9px}
+.progress-track{height:10px;background:#edf0f7;border-radius:20px;overflow:hidden;margin:9px 0}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#6579d5,#54b99b);border-radius:20px;transition:width .3s}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:9px}.subject{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fcfdff;font-size:12px;display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#8291df;flex:none}
+.schedule-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.filter{padding:7px 12px;background:#f3f5fa;color:var(--muted);font-size:12px}.filter.active{background:var(--soft);color:var(--primary)}
+.task{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px;background:#fff}.task.done{background:#f8fcfa;opacity:.75}.task.done .task-title{text-decoration:line-through;color:#87958f}.check{width:20px;height:20px;accent-color:#4da88a;flex:none}.task-info{flex:1;min-width:0}.task-title{font-weight:700;font-size:13px;overflow-wrap:anywhere}.task-meta{font-size:11px;color:var(--muted);margin-top:3px}.tag{display:inline-block;background:#f0f2ff;color:#596bc1;border-radius:7px;padding:2px 7px;margin-left:5px}
+.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:13px}.empty span{font-size:28px;display:block;margin-bottom:8px}
+.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:12px}.hero{padding:20px}.hero-mark{font-size:34px}}
+@media(max-width:480px){.wrap{padding:18px 12px 35px}header{align-items:flex-start}.today{font-size:11px;padding:8px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.hero h2{font-size:18px}}
+
+/* إعادة تصميم كاملة: دفتر مذاكرة طبيعي بألوان الزيتوني والطوبي */
+:root{
+ --bg:#f3f0e8;--card:#fffdf8;--ink:#26372f;--muted:#7b8277;
+ --line:#e6e1d5;--primary:#496653;--primary2:#78917a;
+ --soft:#edf1e8;--mint:#e5eee4;--green:#527b62;--rose:#f8e9e2;
+ --shadow:0 8px 24px rgba(52,65,49,.07)
+}
+body{
+ background-color:var(--bg);
+ background-image:radial-gradient(#d9d4c6 0.7px,transparent .7px);
+ background-size:17px 17px;
+ color:var(--ink)
+}
+.wrap{max-width:1220px;padding-top:32px}
+header{padding:0 3px 17px;border-bottom:1px solid #ded8ca}
+.logo{
+ background:#496653;border-radius:15px 15px 15px 4px;
+ box-shadow:5px 5px 0 #d7dfd0;font-size:25px
+}
+h1{letter-spacing:-.5px;color:#2d4235}
+.sub{color:#858778}
+.today{background:#fffdf8;border:1px solid #e3ddcf;color:#6f776a;border-radius:9px}
+.hero{
+ background:#e7ecdf;color:#2d4235;border:1px solid #d9e0d1;
+ border-radius:14px;box-shadow:none;padding:27px 30px;position:relative;overflow:hidden
+}
+.hero:after{
+ content:"";position:absolute;width:190px;height:190px;border:1px solid #c7d2bf;
+ border-radius:50%;left:8%;top:-105px;box-shadow:0 0 0 18px #e7ecdf,0 0 0 19px #c7d2bf,0 0 0 38px #e7ecdf,0 0 0 39px #c7d2bf
+}
+.hero h2{font-size:23px}.hero p{color:#687966}
+.hero-mark{color:#496653;opacity:.85;z-index:1}
+.stats{gap:12px}
+.stat,.panel{background:var(--card);border:1px solid #e5dfd2;border-radius:13px;box-shadow:var(--shadow)}
+.stat{padding:17px 18px}
+.stat-icon{background:#edf1e8;border-radius:11px;color:#496653}
+.stat strong{color:#334c3c}
+.panel{padding:21px}
+.panel h3{color:#334b3b}
+input,select{
+ border:1px solid #e2ddcf;border-radius:8px;background:#fffefa;color:#334337
+}
+input:focus,select:focus{border-color:#82977e;box-shadow:0 0 0 3px #82977e20}
+button{border-radius:8px}
+.primary{background:#496653;color:#fff}
+.secondary{background:#edf1e8;color:#496653}
+.danger{background:#f8e9e2;color:#a65f4c}
+.timer{background:#f2f0e7;border:1px dashed #d7d0c1;border-radius:11px}
+.clock{color:#496653}
+.progress-track{background:#ece8dc;border-radius:5px}
+.progress-fill{background:linear-gradient(90deg,#496653,#9aa77e);border-radius:5px}
+.subject{background:#fffefa;border:1px solid #e7e1d5;border-radius:8px}
+.dot{background:#9a765d}
+.filter{background:#f1eee5;color:#777b6e;border-radius:7px}
+.filter.active{background:#496653;color:#fff}
+.task{background:#fffefa;border:1px solid #e7e1d5;border-radius:9px}
+.task.done{background:#f0f4ed}
+.tag{background:#edf1e8;color:#496653;border-radius:5px}
+.task .danger{border-radius:7px}
+.empty{color:#858778}
+.note{color:#858778}
+@media(max-width:800px){
+ .hero{border-radius:12px}
+ .hero:after{left:-35px;opacity:.6}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>رفيق المذاكرة</h1><div class="sub">خطوة صغيرة كل يوم تصنع إنجازًا كبيرًا</div></div></div>
+ <div class="today" id="today"></div>
+</header>
+<section class="hero"><div><h2>أهلًا بك! 🌷</h2><p>رتّبي وقتك، تابعي إنجازك، وخلي مذاكرتك أذكى وأسهل.</p></div><div class="hero-mark">📚</div></section>
+<section class="stats">
+ <div class="stat"><div class="stat-icon">📝</div><div><strong id="totalCount">0</strong><small>إجمالي المهام</small></div></div>
+ <div class="stat"><div class="stat-icon">🌟</div><div><strong id="doneCount">0</strong><small>المهام المنجزة</small></div></div>
+ <div class="stat"><div class="stat-icon">⏳</div><div><strong id="hoursCount">0</strong><small>ساعات مخططة</small></div></div>
+</section>
+<div class="layout">
+ <aside>
+  <section class="panel">
+   <h3>➕ أضيفي مهمة جديدة</h3>
+   <form id="taskForm">
+    <div class="field"><label for="taskName">اسم المهمة</label><input id="taskName" placeholder="مثال: حل تمارين الفصل الأول" required maxlength="90"></div>
+    <div class="fields">
+     <div class="field"><label for="subject">المادة</label><select id="subject"><option>رياضيات</option><option>حاسب</option><option>فيزياء</option><option>كيمياء</option><option>خوارزميات ومنطق</option><option>تجميع الحاسب وتشغيله</option></select></div>
+     <div class="field"><label for="day">اليوم</label><select id="day"><option>الأحد</option><option>الإثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option></select></div>
+     <div class="field"><label for="duration">المدة بالدقائق</label><input id="duration" type="number" min="10" max="240" step="5" value="45" required></div>
+     <div class="field"><label for="time">وقت البداية (اختياري)</label><input id="time" type="time"></div>
+    </div>
+    <button class="primary" type="submit">إضافة إلى الجدول +</button>
+   </form>
+   <div class="note">تُحفظ مهامك تلقائيًا على هذا الجهاز، حتى بعد إغلاق الصفحة.</div>
+  </section>
+  <section class="panel">
+   <h3>⏱️ مؤقّت التركيز</h3>
+   <div class="timer"><p>جلسة تركيز بومودورو</p><div class="clock" id="clock">25:00</div><div class="timer-buttons"><button class="primary" style="width:auto" id="startTimer">ابدئي</button><button class="secondary" id="resetTimer">إعادة</button></div></div>
+  </section>
+  <section class="panel">
+   <h3>📚 جدول المواد</h3>
+   <div class="subjects">
+    <div class="subject"><i class="dot"></i>رياضيات</div><div class="subject"><i class="dot"></i>حاسب</div>
+    <div class="subject"><i class="dot"></i>فيزياء</div><div class="subject"><i class="dot"></i>كيمياء</div>
+    <div class="subject"><i class="dot"></i>خوارزميات ومنطق</div><div class="subject"><i class="dot"></i>تجميع الحاسب وتشغيله</div>
+   </div>
+  </section>
+ </aside>
+ <main>
+  <section class="panel">
+   <h3>📈 تقدّمك هذا الأسبوع</h3>
+   <div class="progress-meta"><span>نسبة إنجاز المهام</span><strong id="progressText">0%</strong></div>
+   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+   <div class="progress-meta"><span id="progressDetail">أنجزي أول مهمة وابدئي التقدم!</span><span id="remaining">0 متبقية</span></div>
+  </section>
+  <section class="panel">
+   <div class="schedule-head"><h3>🗓️ جدول مهامي</h3><button class="secondary" id="smartPlan">✨ اقتراح ذكي</button></div>
+   <div class="filters" id="filters">
+    <button class="filter active" data-day="الكل">الكل</button><button class="filter" data-day="الأحد">الأحد</button><button class="filter" data-day="الإثنين">الإثنين</button><button class="filter" data-day="الثلاثاء">الثلاثاء</button><button class="filter" data-day="الأربعاء">الأربعاء</button><button class="filter" data-day="الخميس">الخميس</button><button class="filter" data-day="الجمعة">الجمعة</button><button class="filter" data-day="السبت">السبت</button>
+   </div>
+   <div id="taskList"><div class="empty"><span>🌱</span>لا توجد مهام بعد. أضيفي أول مهمة لتبدئي!</div></div>
+  </section>
+ </main>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const days=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+$('today').textContent=new Intl.DateTimeFormat('ar-SA',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+let tasks=[];try{tasks=JSON.parse(localStorage.getItem('studyBuddyTasks')||'[]')}catch(e){tasks=[]}
+let activeDay='الكل';
+function save(){localStorage.setItem('studyBuddyTasks',JSON.stringify(tasks));render()}
+function render(){
+ const total=tasks.length,done=tasks.filter(t=>t.done).length,mins=tasks.reduce((s,t)=>s+Number(t.duration),0),pct=total?Math.round(done/total*100):0;
+ $('totalCount').textContent=total;$('doneCount').textContent=done;$('hoursCount').textContent=(mins/60).toFixed(1).replace(/\.0$/,'');
+ $('progressText').textContent=pct+'%';$('progressFill').style.width=pct+'%';$('progressDetail').textContent=total?(done===total?'رائع! أنجزتِ جميع مهامك 🎉':`أنجزتِ ${done} من ${total} مهام`):'أنجزي أول مهمة وابدئي التقدم!';$('remaining').textContent=(total-done)+' متبقية';
+ const list=tasks.filter(t=>activeDay==='الكل'||t.day===activeDay).sort((a,b)=>days.indexOf(a.day)-days.indexOf(b.day)||(a.time||'').localeCompare(b.time||''));
+ $('taskList').innerHTML=list.length?'':'<div class="empty"><span>☁️</span>لا توجد مهام في هذا اليوم.</div>';
+ list.forEach(t=>{const el=document.createElement('div');el.className='task'+(t.done?' done':'');el.innerHTML=`<input class="check" type="checkbox" ${t.done?'checked':''} aria-label="إنجاز المهمة"><div class="task-info"><div class="task-title"></div><div class="task-meta"><span class="tag"></span> ${t.day} · ${t.duration} دقيقة ${t.time?'· '+t.time:''}</div></div><button class="danger">حذف</button>`;el.querySelector('.task-title').textContent=t.name;el.querySelector('.tag').textContent=t.subject;el.querySelector('.check').addEventListener('change',e=>{t.done=e.target.checked;save()});el.querySelector('.danger').addEventListener('click',()=>{tasks=tasks.filter(x=>x.id!==t.id);save()});$('taskList').appendChild(el)});
+}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('taskName').value.trim(),duration=Number($('duration').value);if(!name||duration<10||duration>240)return;tasks.push({id:Date.now()+Math.random(),name,subject:$('subject').value,day:$('day').value,duration,time:$('time').value,done:false});e.target.reset();$('duration').value=45;save()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(!b)return;activeDay=b.dataset.day;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('smartPlan').addEventListener('click',()=>{if(tasks.length){const incomplete=tasks.filter(t=>!t.done);if(!incomplete.length){alert('أحسنتِ! كل المهام مكتملة 🎉');return}const dayCounts=days.map(d=>({day:d,count:tasks.filter(t=>t.day===d&&!t.done).length})).sort((a,b)=>a.count-b.count);const suggestion=dayCounts[0].day;alert(`اقتراح ذكي 🌟\\n\\nلديكِ ${incomplete.length} مهام غير مكتملة.\\nابدئي باليوم الأقل ازدحامًا: ${suggestion}.\\n\\nقسّمي المذاكرة إلى جلسات 25 دقيقة، وخذي استراحة 5 دقائق بين الجلسات.`)}else{const plan=[['الأحد','رياضيات','مراجعة القوانين وحل التمارين',45],['الإثنين','فيزياء','تلخيص الدرس وحل سؤالين',45],['الثلاثاء','حاسب','مراجعة المفاهيم الأساسية',40],['الأربعاء','كيمياء','مراجعة المفاهيم وحل التدريبات',40],['الخميس','خوارزميات ومنطق','حل مسائل وتطبيقات',45],['السبت','تجميع الحاسب وتشغيله','مراجعة المكونات والمصطلحات',35]];plan.forEach((p,i)=>tasks.push({id:Date.now()+i,name:p[2],subject:p[1],day:p[0],duration:p[3],time:'',done:false}));save();alert('جهزت لكِ خطة أسبوعية مقترحة! يمكنك تعديلها أو حذف أي مهمة. 🌷')}});
+let seconds=1500,interval=null;function showClock(){$('clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+$('startTimer').addEventListener('click',()=>{if(interval){clearInterval(interval);interval=null;$('startTimer').textContent='استئناف';return}$('startTimer').textContent='إيقاف';interval=setInterval(()=>{seconds--;showClock();if(seconds<=0){clearInterval(interval);interval=null;$('startTimer').textContent='ابدئي';alert('أحسنتِ! انتهت جلسة التركيز، خذي استراحة قصيرة ☕');seconds=1500;showClock()}},1000)});
+$('resetTimer').addEventListener('click',()=>{clearInterval(interval);interval=null;seconds=1500;showClock();$('startTimer').textContent='ابدئي'});
+render();
+</script>
+</body>
+</html>
